@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NexoTech Store, tienda online de tecnología y accesorios." />
+  <title>NexoTech Store | Tecnología y accesorios</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="Ir al inicio">
+        <span class="brand__icon">N</span>
+        <span class="brand__text">NexoTech</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#productos">Productos</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="admin.html">Admin</a>
+      </div>
+
+      <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrito">
+        🛒 <span id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__content">
+        <div class="hero__text">
+          <span class="eyebrow">Tech Store</span>
+          <h1>Equipamiento tecnológico para trabajar, estudiar y crear.</h1>
+          <p>
+            Notebooks, monitores, periféricos y accesorios seleccionados para mejorar tu setup diario.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#productos">Ver productos</a>
+            <a class="button button--secondary" href="admin.html">Panel administrador</a>
+          </div>
+        </div>
+
+        <div class="hero__showcase" aria-label="Representación visual de un setup tecnológico">
+          <div class="setup-visual" aria-hidden="true">
+            <div class="setup-visual__screen">
+              <div class="setup-visual__topbar">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="setup-visual__content">
+                <span class="setup-line setup-line--wide"></span>
+                <span class="setup-line"></span>
+                <span class="setup-line setup-line--short"></span>
+                <div class="setup-cards">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+            <div class="setup-visual__stand"></div>
+            <div class="setup-visual__base"></div>
+            <div class="setup-visual__keyboard"></div>
+            <div class="setup-visual__mouse"></div>
+          </div>
+          <div class="hero__floating-card">
+            <span class="status-dot"></span>
+            <div>
+              <strong>+12 productos</strong>
+              <small>Catálogo tecnológico actualizado</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container benefits" id="beneficios" aria-label="Beneficios">
+      <article class="benefit-card">
+        <span>🚚</span>
+        <h2>Envíos rápidos</h2>
+        <p>Simulación de compras con carrito y cálculo de totales.</p>
+      </article>
+      <article class="benefit-card">
+        <span>🔒</span>
+        <h2>Compra segura</h2>
+        <p>Interfaz pensada para una experiencia clara y confiable.</p>
+      </article>
+      <article class="benefit-card">
+        <span>🛠️</span>
+        <h2>Panel admin</h2>
+        <p>Alta, edición y eliminación de productos desde el navegador.</p>
+      </article>
+    </section>
+
+    <section class="container products-section" id="productos">
+      <div class="section-heading">
+        <span class="eyebrow">Catálogo</span>
+        <h2>Productos destacados</h2>
+        <p>Buscá por nombre, categoría o marca. También podés filtrar por tipo de producto.</p>
+      </div>
+
+      <div class="toolbar" aria-label="Herramientas de búsqueda y filtro">
+        <label class="search-box" for="searchInput">
+          <span>🔎</span>
+          <input id="searchInput" type="search" placeholder="Buscar notebooks, mouse, monitores..." autocomplete="off" />
+        </label>
+        <div class="filter-list" id="categoryFilters" aria-label="Filtros por categoría"></div>
+      </div>
+
+      <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No encontramos productos con esa búsqueda.</p>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__overlay" id="cartOverlay"></div>
+    <section class="cart-panel" aria-label="Carrito de compras">
+      <div class="cart-panel__header">
+        <h2>Tu carrito</h2>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Total</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <button class="button button--primary button--full" id="checkoutButton" type="button">Finalizar compra</button>
+        <button class="button button--ghost button--full" id="clearCart" type="button">Vaciar carrito</button>
+      </div>
+    </section>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 NexoTech Store · Federico Sosa.</p>
+      <a href="admin.html">Administrar productos</a>
+    </div>
+  </footer>
+</body>
+</html>

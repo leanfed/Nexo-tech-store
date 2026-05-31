@@ -1,0 +1,18 @@
+{
+  "name": "nexotech-store",
+  "version": "1.0.0",
+  "description": "Tienda online de tecnología creada por Federico Sosa.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "ecommerce",
+    "javascript",
+    "html",
+    "css",
+    "localstorage"
+  ],
+  "author": "Federico Sosa",
+  "license": "MIT"
+}

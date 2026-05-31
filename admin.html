@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de administración de NexoTech Store." />
+  <title>Admin | NexoTech Store</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/admin.js"></script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a class="brand" href="index.html">
+        <span class="brand__icon">N</span>
+        <span class="brand__text">NexoTech</span>
+      </a>
+      <div class="nav-links nav-links--desktop">
+        <a href="index.html">Tienda</a>
+        <button class="button button--ghost button--small" id="logoutButton" type="button" hidden>Cerrar sesión</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container admin-page">
+    <section class="login-card" id="loginView">
+      <span class="eyebrow">Acceso administrador</span>
+      <h1>Panel de productos</h1>
+      <p>Ingresá con las credenciales de prueba para administrar el catálogo.</p>
+
+      <form class="form" id="loginForm">
+        <label>
+          Email
+          <input type="email" id="loginEmail" value="admin@nexotech.com" required />
+        </label>
+        <label>
+          Contraseña
+          <input type="password" id="loginPassword" value="admin123" required />
+        </label>
+        <button class="button button--primary button--full" type="submit">Ingresar</button>
+        <p class="form-message" id="loginMessage" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="admin-dashboard" id="dashboardView" hidden>
+      <div class="admin-heading">
+        <div>
+          <span class="eyebrow">Gestión de productos</span>
+          <h1>Administrar catálogo</h1>
+          <p>Agregá, editá o eliminá productos. Los cambios se guardan en el navegador con LocalStorage.</p>
+        </div>
+        <button class="button button--secondary" id="resetProducts" type="button">Restaurar productos</button>
+      </div>
+
+      <div class="admin-layout">
+        <section class="admin-form-card">
+          <h2 id="formTitle">Agregar producto</h2>
+          <form class="form" id="productForm">
+            <input type="hidden" id="productId" />
+            <label>
+              Nombre del producto
+              <input type="text" id="productName" placeholder="Ej: Notebook Pro 14" required />
+            </label>
+            <label>
+              Marca
+              <input type="text" id="productBrand" placeholder="Ej: NexoTech" required />
+            </label>
+            <label>
+              Categoría
+              <select id="productCategory" required>
+                <option value="Notebooks">Notebooks</option>
+                <option value="Periféricos">Periféricos</option>
+                <option value="Monitores">Monitores</option>
+                <option value="Accesorios">Accesorios</option>
+                <option value="Componentes">Componentes</option>
+              </select>
+            </label>
+            <label>
+              Precio
+              <input type="number" id="productPrice" min="1" step="1" placeholder="450000" required />
+            </label>
+            <label>
+              Imagen
+              <select id="productImage" required>
+                <option value="assets/img/products/notebook-pro.webp">Notebook Pro</option>
+                <option value="assets/img/products/notebook-air.webp">Notebook Air</option>
+                <option value="assets/img/products/monitor-qhd.webp">Monitor QHD</option>
+                <option value="assets/img/products/monitor-ultrawide.webp">Monitor UltraWide</option>
+                <option value="assets/img/products/teclado-mecanico.webp">Teclado mecánico</option>
+                <option value="assets/img/products/mouse-wireless.webp">Mouse wireless</option>
+                <option value="assets/img/products/headset-focus.webp">Headset</option>
+                <option value="assets/img/products/webcam-1080p.webp">Webcam</option>
+                <option value="assets/img/products/dock-usbc.webp">Dock USB-C</option>
+                <option value="assets/img/products/soporte-notebook.webp">Soporte notebook</option>
+                <option value="assets/img/products/ssd-nvme.webp">SSD NVMe</option>
+                <option value="assets/img/products/router-wifi6.webp">Router WiFi 6</option>
+              </select>
+            </label>
+            <label>
+              Descripción
+              <textarea id="productDescription" rows="4" placeholder="Descripción breve del producto" required></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="button button--primary" type="submit">Guardar</button>
+              <button class="button button--ghost" id="cancelEdit" type="button">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-table-card">
+          <h2>Productos cargados</h2>
+          <div class="table-wrapper">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 NexoTech Store · Federico Sosa.</p>
+      <a href="index.html">Volver a la tienda</a>
+    </div>
+  </footer>
+</body>
+</html>
