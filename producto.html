@@ -14,20 +14,20 @@
 <body>
   <header class="site-header">
     <nav class="navbar container" aria-label="Navegación principal">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" data-testid="brand-link">
         <span class="brand__icon">N</span>
         <span class="brand__text">NexoTech</span>
       </a>
       <div class="nav-links nav-links--desktop">
-        <a href="index.html#productos">Productos</a>
-        <a href="admin.html">Admin</a>
+        <a href="index.html#productos" data-testid="nav-products-link">Productos</a>
+        <a href="admin.html" data-testid="nav-admin-link">Admin</a>
       </div>
-      <a class="cart-button cart-button--link" href="index.html#productos">Volver</a>
+      <a class="cart-button cart-button--link" href="index.html#productos" data-testid="back-to-products-link">Volver</a>
     </nav>
   </header>
 
   <main class="container detail-page">
-    <section class="product-detail" id="productDetail" aria-live="polite"></section>
+    <section class="product-detail" id="productDetail" aria-live="polite" data-testid="product-detail"></section>
   </main>
 
   <footer class="site-footer">

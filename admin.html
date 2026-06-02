@@ -14,63 +14,63 @@
 <body class="admin-body">
   <header class="site-header">
     <nav class="navbar container" aria-label="Navegación principal">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" data-testid="brand-link">
         <span class="brand__icon">N</span>
         <span class="brand__text">NexoTech</span>
       </a>
       <div class="nav-links nav-links--desktop">
-        <a href="index.html">Tienda</a>
-        <button class="button button--ghost button--small" id="logoutButton" type="button" hidden>Cerrar sesión</button>
+        <a href="index.html" data-testid="nav-store-link">Tienda</a>
+        <button class="button button--ghost button--small" id="logoutButton" type="button" hidden data-testid="admin-logout-button">Cerrar sesión</button>
       </div>
     </nav>
   </header>
 
   <main class="container admin-page">
-    <section class="login-card" id="loginView">
+    <section class="login-card" id="loginView" data-testid="admin-login-view">
       <span class="eyebrow">Acceso administrador</span>
       <h1>Panel de productos</h1>
       <p>Ingresá con las credenciales de prueba para administrar el catálogo.</p>
 
-      <form class="form" id="loginForm">
+      <form class="form" id="loginForm" data-testid="admin-login-form">
         <label>
           Email
-          <input type="email" id="loginEmail" value="admin@nexotech.com" required />
+          <input type="email" id="loginEmail" value="admin@nexotech.com" required data-testid="admin-email-input" />
         </label>
         <label>
           Contraseña
-          <input type="password" id="loginPassword" value="admin123" required />
+          <input type="password" id="loginPassword" value="admin123" required data-testid="admin-password-input" />
         </label>
-        <button class="button button--primary button--full" type="submit">Ingresar</button>
-        <p class="form-message" id="loginMessage" aria-live="polite"></p>
+        <button class="button button--primary button--full" type="submit" data-testid="admin-login-button">Ingresar</button>
+        <p class="form-message" id="loginMessage" aria-live="polite" data-testid="admin-login-message"></p>
       </form>
     </section>
 
-    <section class="admin-dashboard" id="dashboardView" hidden>
+    <section class="admin-dashboard" id="dashboardView" hidden data-testid="admin-dashboard">
       <div class="admin-heading">
         <div>
           <span class="eyebrow">Gestión de productos</span>
           <h1>Administrar catálogo</h1>
           <p>Agregá, editá o eliminá productos. Los cambios se guardan en el navegador con LocalStorage.</p>
         </div>
-        <button class="button button--secondary" id="resetProducts" type="button">Restaurar productos</button>
+        <button class="button button--secondary" id="resetProducts" type="button" data-testid="admin-reset-products-button">Restaurar productos</button>
       </div>
 
       <div class="admin-layout">
         <section class="admin-form-card">
           <h2 id="formTitle">Agregar producto</h2>
-          <form class="form" id="productForm">
-            <input type="hidden" id="productId" />
+          <form class="form" id="productForm" data-testid="admin-product-form">
+            <input type="hidden" id="productId" data-testid="admin-product-id-input" />
             <label>
               Nombre del producto
-              <input type="text" id="productName" placeholder="Ej: Notebook Pro 14" required />
+              <input type="text" id="productName" placeholder="Ej: Notebook Pro 14" required data-testid="admin-product-name-input" />
             </label>
             <label>
               Marca
-              <input type="text" id="productBrand" placeholder="Ej: NexoTech" required />
+              <input type="text" id="productBrand" placeholder="Ej: NexoTech" required data-testid="admin-product-brand-input" />
             </label>
             <label>
               Categoría
-              <select id="productCategory" required>
+              <select id="productCategory" required data-testid="admin-product-category-select">
                 <option value="Notebooks">Notebooks</option>
                 <option value="Periféricos">Periféricos</option>
                 <option value="Monitores">Monitores</option>
@@ -80,11 +80,11 @@
             </label>
             <label>
               Precio
-              <input type="number" id="productPrice" min="1" step="1" placeholder="450000" required />
+              <input type="number" id="productPrice" min="1" step="1" placeholder="450000" required data-testid="admin-product-price-input" />
             </label>
             <label>
               Imagen
-              <select id="productImage" required>
+              <select id="productImage" required data-testid="admin-product-image-select">
                 <option value="assets/img/products/notebook-pro.webp">Notebook Pro</option>
                 <option value="assets/img/products/notebook-air.webp">Notebook Air</option>
                 <option value="assets/img/products/monitor-qhd.webp">Monitor QHD</option>
@@ -101,11 +101,11 @@
             </label>
             <label>
               Descripción
-              <textarea id="productDescription" rows="4" placeholder="Descripción breve del producto" required></textarea>
+              <textarea id="productDescription" rows="4" placeholder="Descripción breve del producto" required data-testid="admin-product-description-input"></textarea>
             </label>
             <div class="form-actions">
-              <button class="button button--primary" type="submit">Guardar</button>
-              <button class="button button--ghost" id="cancelEdit" type="button">Cancelar</button>
+              <button class="button button--primary" type="submit" data-testid="admin-save-product-button">Guardar</button>
+              <button class="button button--ghost" id="cancelEdit" type="button" data-testid="admin-cancel-edit-button">Cancelar</button>
             </div>
           </form>
         </section>
@@ -122,7 +122,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="adminProductsTable"></tbody>
+              <tbody id="adminProductsTable" data-testid="admin-products-table"></tbody>
             </table>
           </div>
         </section>

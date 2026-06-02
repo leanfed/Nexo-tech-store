@@ -14,21 +14,21 @@
 <body>
   <header class="site-header">
     <nav class="navbar container" aria-label="Navegación principal">
-      <a class="brand" href="index.html" aria-label="Ir al inicio">
+      <a class="brand" href="index.html" aria-label="Ir al inicio" data-testid="brand-link">
         <span class="brand__icon">N</span>
         <span class="brand__text">NexoTech</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" data-testid="menu-toggle">☰</button>
 
       <div class="nav-links" id="navLinks">
-        <a href="#productos">Productos</a>
-        <a href="#beneficios">Beneficios</a>
-        <a href="admin.html">Admin</a>
+        <a href="#productos" data-testid="nav-products-link">Productos</a>
+        <a href="#beneficios" data-testid="nav-benefits-link">Beneficios</a>
+        <a href="admin.html" data-testid="nav-admin-link">Admin</a>
       </div>
 
-      <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrito">
-        🛒 <span id="cartCount">0</span>
+      <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrito" data-testid="open-cart-button">
+        🛒 <span id="cartCount" data-testid="cart-count">0</span>
       </button>
     </nav>
   </header>
@@ -43,8 +43,8 @@
             Notebooks, monitores, periféricos y accesorios seleccionados para mejorar tu setup diario.
           </p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#productos">Ver productos</a>
-            <a class="button button--secondary" href="admin.html">Panel administrador</a>
+            <a class="button button--primary" href="#productos" data-testid="hero-products-link">Ver productos</a>
+            <a class="button button--secondary" href="admin.html" data-testid="hero-admin-link">Panel administrador</a>
           </div>
         </div>
 
@@ -111,31 +111,31 @@
       <div class="toolbar" aria-label="Herramientas de búsqueda y filtro">
         <label class="search-box" for="searchInput">
           <span>🔎</span>
-          <input id="searchInput" type="search" placeholder="Buscar notebooks, mouse, monitores..." autocomplete="off" />
+          <input id="searchInput" type="search" placeholder="Buscar notebooks, mouse, monitores..." autocomplete="off" data-testid="search-input" />
         </label>
-        <div class="filter-list" id="categoryFilters" aria-label="Filtros por categoría"></div>
+        <div class="filter-list" id="categoryFilters" aria-label="Filtros por categoría" data-testid="category-filters"></div>
       </div>
 
-      <div class="products-grid" id="productsGrid" aria-live="polite"></div>
-      <p class="empty-state" id="emptyState" hidden>No encontramos productos con esa búsqueda.</p>
+      <div class="products-grid" id="productsGrid" aria-live="polite" data-testid="products-grid"></div>
+      <p class="empty-state" id="emptyState" hidden data-testid="empty-state">No encontramos productos con esa búsqueda.</p>
     </section>
   </main>
 
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="cart-drawer__overlay" id="cartOverlay"></div>
-    <section class="cart-panel" aria-label="Carrito de compras">
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" data-testid="cart-drawer">
+    <div class="cart-drawer__overlay" id="cartOverlay" data-testid="cart-overlay"></div>
+    <section class="cart-panel" aria-label="Carrito de compras" data-testid="cart-panel">
       <div class="cart-panel__header">
         <h2>Tu carrito</h2>
-        <button class="icon-button" id="closeCart" type="button" aria-label="Cerrar carrito">×</button>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Cerrar carrito" data-testid="close-cart-button">×</button>
       </div>
-      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-items" id="cartItems" data-testid="cart-items"></div>
       <div class="cart-summary">
         <div>
           <span>Total</span>
-          <strong id="cartTotal">$0</strong>
+          <strong id="cartTotal" data-testid="cart-total">$0</strong>
         </div>
-        <button class="button button--primary button--full" id="checkoutButton" type="button">Finalizar compra</button>
-        <button class="button button--ghost button--full" id="clearCart" type="button">Vaciar carrito</button>
+        <button class="button button--primary button--full" id="checkoutButton" type="button" data-testid="checkout-button">Finalizar compra</button>
+        <button class="button button--ghost button--full" id="clearCart" type="button" data-testid="clear-cart-button">Vaciar carrito</button>
       </div>
     </section>
   </aside>

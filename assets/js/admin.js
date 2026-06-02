@@ -37,22 +37,22 @@ function renderAdminProducts() {
   adminProductsTable.innerHTML = products
     .map(function (product) {
       return `
-        <tr>
+        <tr data-testid="admin-product-row" data-product-id="${product.id}">
           <td>
             <div class="table-product">
-              <img src="${product.image}" alt="${product.name}" onerror="this.src='assets/img/products/product-fallback.svg'" />
+              <img src="${product.image}" alt="${product.name}" onerror="this.src='assets/img/products/product-fallback.svg'" data-testid="admin-product-row-image" />
               <div>
-                <strong>${product.name}</strong><br />
-                <span>${product.brand}</span>
+                <strong data-testid="admin-product-row-name">${product.name}</strong><br />
+                <span data-testid="admin-product-row-brand">${product.brand}</span>
               </div>
             </div>
           </td>
-          <td>${product.category}</td>
-          <td>${NexoStore.formatPrice(product.price)}</td>
+          <td data-testid="admin-product-row-category">${product.category}</td>
+          <td data-testid="admin-product-row-price">${NexoStore.formatPrice(product.price)}</td>
           <td>
             <div class="table-actions">
-              <button class="button button--secondary button--small" type="button" data-edit="${product.id}">Editar</button>
-              <button class="button button--ghost button--small danger-button" type="button" data-delete="${product.id}">Eliminar</button>
+              <button class="button button--secondary button--small" type="button" data-edit="${product.id}" data-testid="admin-edit-product-button">Editar</button>
+              <button class="button button--ghost button--small danger-button" type="button" data-delete="${product.id}" data-testid="admin-delete-product-button">Eliminar</button>
             </div>
           </td>
         </tr>

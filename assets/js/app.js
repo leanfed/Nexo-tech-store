@@ -17,6 +17,16 @@ const navLinks = document.querySelector("#navLinks");
 let selectedCategory = "Todos";
 let searchText = "";
 
+function createTestId(text) {
+  return text
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function getCategories(products) {
   const categories = products.map(function (product) {
     return product.category;
@@ -31,7 +41,7 @@ function renderFilters() {
   categoryFilters.innerHTML = categories
     .map(function (category) {
       const activeClass = category === selectedCategory ? "is-active" : "";
-      return `<button class="filter-button ${activeClass}" type="button" data-category="${category}">${category}</button>`;
+      return `<button class="filter-button ${activeClass}" type="button" data-category="${category}" data-testid="filter-${createTestId(category)}">${category}</button>`;
     })
     .join("");
 }
@@ -62,22 +72,22 @@ function renderProducts() {
   productsGrid.innerHTML = products
     .map(function (product) {
       return `
-        <article class="product-card">
-          <a class="product-card__image" href="producto.html?id=${product.id}" aria-label="Ver ${product.name}">
-            <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='assets/img/products/product-fallback.svg'" />
+        <article class="product-card" data-testid="product-card" data-product-id="${product.id}" data-product-category="${product.category}">
+          <a class="product-card__image" href="producto.html?id=${product.id}" aria-label="Ver ${product.name}" data-testid="product-detail-image-link">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='assets/img/products/product-fallback.svg'" data-testid="product-image" />
           </a>
           <div class="product-card__body">
             <div class="product-card__meta">
-              <span class="product-tag">${product.category}</span>
-              <span class="product-tag">${product.badge}</span>
+              <span class="product-tag" data-testid="product-category">${product.category}</span>
+              <span class="product-tag" data-testid="product-badge">${product.badge}</span>
             </div>
-            <h3>${product.name}</h3>
-            <p>${product.description}</p>
+            <h3 data-testid="product-name">${product.name}</h3>
+            <p data-testid="product-description">${product.description}</p>
             <div class="product-card__footer">
-              <span class="price">${NexoStore.formatPrice(product.price)}</span>
+              <span class="price" data-testid="product-price">${NexoStore.formatPrice(product.price)}</span>
               <div class="product-actions">
-                <a class="button button--secondary" href="producto.html?id=${product.id}">Detalle</a>
-                <button class="button button--primary" type="button" data-add-cart="${product.id}">Agregar</button>
+                <a class="button button--secondary" href="producto.html?id=${product.id}" data-testid="product-detail-link">Detalle</a>
+                <button class="button button--primary" type="button" data-add-cart="${product.id}" data-testid="add-to-cart-button">Agregar</button>
               </div>
             </div>
           </div>
@@ -100,7 +110,7 @@ function renderCart() {
   updateCartCount();
 
   if (products.length === 0) {
-    cartItems.innerHTML = `<p class="empty-state">Tu carrito está vacío.</p>`;
+    cartItems.innerHTML = `<p class="empty-state" data-testid="cart-empty-state">Tu carrito está vacío.</p>`;
     cartTotal.textContent = NexoStore.formatPrice(0);
     return;
   }
@@ -112,16 +122,16 @@ function renderCart() {
   cartItems.innerHTML = products
     .map(function (product) {
       return `
-        <article class="cart-item">
-          <img src="${product.image}" alt="${product.name}" onerror="this.src='assets/img/products/product-fallback.svg'" />
+        <article class="cart-item" data-testid="cart-item" data-product-id="${product.id}">
+          <img src="${product.image}" alt="${product.name}" onerror="this.src='assets/img/products/product-fallback.svg'" data-testid="cart-item-image" />
           <div class="cart-item__info">
-            <h3>${product.name}</h3>
-            <span>${NexoStore.formatPrice(product.price)}</span>
+            <h3 data-testid="cart-item-name">${product.name}</h3>
+            <span data-testid="cart-item-price">${NexoStore.formatPrice(product.price)}</span>
             <div class="cart-item__actions">
-              <button class="qty-button" type="button" data-qty-minus="${product.id}">−</button>
-              <strong>${product.quantity}</strong>
-              <button class="qty-button" type="button" data-qty-plus="${product.id}">+</button>
-              <button class="qty-button danger-button" type="button" data-remove="${product.id}">×</button>
+              <button class="qty-button" type="button" data-qty-minus="${product.id}" data-testid="cart-decrease-button">−</button>
+              <strong data-testid="cart-item-quantity">${product.quantity}</strong>
+              <button class="qty-button" type="button" data-qty-plus="${product.id}" data-testid="cart-increase-button">+</button>
+              <button class="qty-button danger-button" type="button" data-remove="${product.id}" data-testid="cart-remove-button">×</button>
             </div>
           </div>
         </article>
